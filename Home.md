@@ -1,5 +1,7 @@
-                                          #  Flexible Transaction Language
-                                                    _(Fetal)_
+# Flexible Transaction Language
+
+_(Fetal)_
+
 **Overview**
 
 Fetal allows the programmer to encapsulate the accounting transactions and allow them to change
@@ -15,19 +17,25 @@ accounting. Future plans include functions for period end and year end.
 The all of the statements are between 'begin' and 'end' these commands define the scope of the
 transaction. Also, every line (except for an 'if' statement) is terminated with a semicolon (';'), which
 defines the end of the statement.
-Integration
+
+************Integration************
+
 The Fetal libraries are designed to work with any database. The way this works is the 'Transaction'
 class is defined as a abstract class. All of commands that require a database, will need to be written for
 the database library of choice. Any function can be overridden if necessary. There are 3 functions for
 loading transactions (also called rules). The first is the main function, the 2nd is for loading coupons (I
 kept them separate so you can keep the transactions in one directory and the coupons in another), and
 the 3rd is for loading blocks. Blocks are used by if statements, which will be discussed in detail later.
-Internal Receipt
+
+************Internal Receipt************
+
 Just before loading the rule, the user is required to provide information about the sale. The first step is
 to call 'loadSalesReceipt' and give it a key. The key is the retrieval key for the receipt and it can be in
 the form of String, Integer or Long. Everything is calculated from the sales receipt. This allows the
 library to be used for coupons also. This routine takes your sales receipt and keeps an internal copy.
-Java Integration Helper Methods
+
+************Java Integration Helper Methods************
+
 There are a few helper methods that allow Fetal to be integrated to your application. These manipulate
 the internal Fetal structures so that data can be effectively passed from your application into the Fetal
 script.
