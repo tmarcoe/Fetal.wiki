@@ -1,11 +1,13 @@
                                           # Flexible Transaction Language
                                                     **(Fetal)**
 **Overview**
+
 Fetal allows the programmer to encapsulate the accounting transactions and allow them to change
 without effecting the core application. Currently, it is only written in Java but there are plans to expand
 it to other languages. The account functions are biased towards e-Commerce, but there are plans to add
 time based and labor based functions as well.
 Basic functionality
+
 Each transaction is contained in a separate file. With each transaction the sales receipt is loaded into an
 internal sales receipt, where the library functions can manipulate the data and store them in there
 appropriate accounts and ledger the activity. There is also functions to manage inventory and do basic
