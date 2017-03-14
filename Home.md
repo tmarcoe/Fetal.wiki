@@ -1,5 +1,5 @@
-                                          # Flexible Transaction Language
-                                                    **(Fetal)**
+                                          #  Flexible Transaction Language
+                                                    _(Fetal)_
 **Overview**
 
 Fetal allows the programmer to encapsulate the accounting transactions and allow them to change
