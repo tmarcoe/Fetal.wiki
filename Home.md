@@ -1,7 +1,6 @@
-# Welcome to the Fetal wiki!
-# Flexible Transaction Language
-(Fetal)
-Overview
+                                          # Flexible Transaction Language
+                                                    **(Fetal)**
+**Overview**
 Fetal allows the programmer to encapsulate the accounting transactions and allow them to change
 without effecting the core application. Currently, it is only written in Java but there are plans to expand
 it to other languages. The account functions are biased towards e-Commerce, but there are plans to add
