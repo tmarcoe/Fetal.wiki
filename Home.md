@@ -39,64 +39,71 @@ library to be used for coupons also. This routine takes your sales receipt and k
 There are a few helper methods that allow Fetal to be integrated to your application. These manipulate
 the internal Fetal structures so that data can be effectively passed from your application into the Fetal
 script.
+
 Once you instantiate a transaction class, you can also pass data in using the addVariable command.
 All of the methods are contained in an abstract class called Transaction. Extend this class to use the
 Fetal script. The programmer will need to create any classes that use a database.
-Flexible Transaction Language
-(Fetal)
+Flexible Transaction Language (Fetal)
 There are 2 internal classes; SalesItem and SalesHeader. SalesHeader is created when the Transaction
 class is instantiated and SalesItem is used to create line items and add them to a Map called 'items'.
 SalesItem has 3 fields; price (double), tax (double) and qty (int).
+
 addSalesItem(key, SalesItem)
 The add sales item method will add a SalesItem object to the internal sales receipt and increment sum
 the fields in the SalesHeader object.
+
 loadSalesReceipt(key)
 Load sales receipt populates Fetal's internal sales receipt. The key is used to retrieve the sales receipt
 from the database and it can be either a string, an integer or a long. To use this class, obtain a list of
 database records (List<?>), instantiate a SalesItem object, populate the SalesItem fields and call
 'addSalesItem' using the SalesItem object and the key (usually the SKU). The key is used to load
 specific items from the sales receipt.
+
 setFilePath(String FilePath)
 The 'setFilePath' method is used just before loading a rule or a coupon to tell Fetal where to get the
 script file.
+
 loadRule(String rule)
 The 'loadRule' method loads the script commands that are stored in a file name called 'rule'. Generally,
 this method is overridden but it does not need to be.
+
 loadCoupon(String coupon)
 The 'loadCoupon' method loads a coupon file that is called 'coupon'. As with the 'loadRule' method, the
 'loadCoupon' method is generally overridden but does not need to be.
+
 clearSalesItems()
 The 'clearSalesItems' method cleans out Fetal's internal fields and starts the programmer off with a
 clean slate. If this is not called, receipts from the previous call can “leak” into the current call.
+
 clearVariables();
 The 'clearVairables' method clears all of the internal variables. After calling this method, no named
 variables will exist.
+
 addVariable(String name, String type, Object value )
 The 'addVariable' method allows variables to be added to the script externally. The arguments name, is
-Flexible Transaction Language
-(Fetal)
-the name of the variable, type is the type of the variable and value is the assigned value.
+Flexible Transaction Language (Fetal) the name of the variable, type is the type of the variable and value is the assigned value.
+
 The types of variables are double, long, string and date.
-Flexible Transaction Language
-(Fetal)
+Flexible Transaction Language(Fetal)
+
 Here is a sample integration to load a Fetal rule:
-@Override
-public void loadSalesReceipt(String key) {
-InvoiceHeader invoiceHeader = getInvoiceHeader(Integer.valueOf(key));
-List<InvoiceItem> invItems = getInvoice(invoiceHeader);
-clearSalesItems();
-for (InvoiceItem invItem: invItems) {
-SalesItem item = new SalesItem();
-item.setPrice((Float)invItem.getPrice());
-item.setTax((Float)invItem.getTax());
-item.setQty(invItem.getAmount());
-addSalesItem(invItem.getSkuNum(), item);
-}
-setAddedCharges(invoiceHeader.getAddedCharges());
-setShipCharges(invoiceHeader.getShippingCost());
-setTotal(getAmount());
-setTotalTax(getTax());
-}
+`@Override`
+`public void loadSalesReceipt(String key) {`
+`InvoiceHeader invoiceHeader = getInvoiceHeader(Integer.valueOf(key));`
+`List<InvoiceItem> invItems = getInvoice(invoiceHeader);`
+`clearSalesItems();`
+`for (InvoiceItem invItem: invItems) {`
+`SalesItem item = new SalesItem();`
+`item.setPrice((Float)invItem.getPrice());`
+`item.setTax((Float)invItem.getTax());`
+`item.setQty(invItem.getAmount());`
+`addSalesItem(invItem.getSkuNum(), item);`
+`}`
+`setAddedCharges(invoiceHeader.getAddedCharges());`
+`setShipCharges(invoiceHeader.getShippingCost());`
+`setTotal(getAmount());`
+`setTotalTax(getTax());`
+`}`
 These do not need to be overridden but they are if the programmer wants to do something custom.
 @Override
 public void loadRule(String rule) throws IOException, RecognitionException,
