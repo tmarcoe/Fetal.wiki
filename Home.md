@@ -48,114 +48,80 @@ There are 2 internal classes; SalesItem and SalesHeader. SalesHeader is created 
 class is instantiated and SalesItem is used to create line items and add them to a Map called 'items'.
 SalesItem has 3 fields; price (double), tax (double) and qty (int).
 
-addSalesItem(key, SalesItem)
+_**addSalesItem(key, SalesItem)**_
 The add sales item method will add a SalesItem object to the internal sales receipt and increment sum
 the fields in the SalesHeader object.
 
-loadSalesReceipt(key)
+_**loadSalesReceipt(key)**_
 Load sales receipt populates Fetal's internal sales receipt. The key is used to retrieve the sales receipt
 from the database and it can be either a string, an integer or a long. To use this class, obtain a list of
 database records (List<?>), instantiate a SalesItem object, populate the SalesItem fields and call
 'addSalesItem' using the SalesItem object and the key (usually the SKU). The key is used to load
 specific items from the sales receipt.
 
-setFilePath(String FilePath)
+_**setFilePath(String FilePath)**_
 The 'setFilePath' method is used just before loading a rule or a coupon to tell Fetal where to get the
 script file.
 
-loadRule(String rule)
+_**loadRule(String rule)**_
 The 'loadRule' method loads the script commands that are stored in a file name called 'rule'. Generally,
 this method is overridden but it does not need to be.
 
-loadCoupon(String coupon)
+_**loadCoupon(String coupon)**_
 The 'loadCoupon' method loads a coupon file that is called 'coupon'. As with the 'loadRule' method, the
 'loadCoupon' method is generally overridden but does not need to be.
 
-clearSalesItems()
+_**clearSalesItems()**_
 The 'clearSalesItems' method cleans out Fetal's internal fields and starts the programmer off with a
 clean slate. If this is not called, receipts from the previous call can “leak” into the current call.
 
-clearVariables();
+_**clearVariables()**_
 The 'clearVairables' method clears all of the internal variables. After calling this method, no named
 variables will exist.
 
-addVariable(String name, String type, Object value )
+_**addVariable(String name, String type, Object value )**_
 The 'addVariable' method allows variables to be added to the script externally. The arguments name, is
 Flexible Transaction Language (Fetal) the name of the variable, type is the type of the variable and value is the assigned value.
 
 The types of variables are double, long, string and date.
 Flexible Transaction Language(Fetal)
 
-Here is a sample integration to load a Fetal rule:
-`@Override`
-`public void loadSalesReceipt(String key) {`
-`InvoiceHeader invoiceHeader = getInvoiceHeader(Integer.valueOf(key));`
-`List<InvoiceItem> invItems = getInvoice(invoiceHeader);`
-`clearSalesItems();`
-`for (InvoiceItem invItem: invItems) {`
-`SalesItem item = new SalesItem();`
-`item.setPrice((Float)invItem.getPrice());`
-`item.setTax((Float)invItem.getTax());`
-`item.setQty(invItem.getAmount());`
-`addSalesItem(invItem.getSkuNum(), item);`
-`}`
-`setAddedCharges(invoiceHeader.getAddedCharges());`
-`setShipCharges(invoiceHeader.getShippingCost());`
-`setTotal(getAmount());`
-`setTotalTax(getTax());`
-`}`
-These do not need to be overridden but they are if the programmer wants to do something custom.
-@Override
-public void loadRule(String rule) throws IOException, RecognitionException,
-RuntimeException {
-URL url = new URL(getTransactionPath() + rule);
-BufferedReader read = new BufferedReader(new InputStreamReader(
-url.openStream()));
-ANTLRInputStream in = new ANTLRInputStream(read);
-FetalLexer lexer = new FetalLexer(in);
-CommonTokenStream tokens = new CommonTokenStream(lexer);
-FetalParser parser = new FetalParser(tokens);
-parser.removeErrorListeners(); // remove ConsoleErrorListener
-parser.addErrorListener(new FetalExceptions()); // add ours
-parser.setErrorHandler(new BailErrorStrategy());
-TransactionContext context = parser.transaction(this);
-}
-Flexible Transaction Language
-(Fetal)
-@Override
-public void loadCoupon(String cpn) throws IOException {
-URL url = new URL(getCouponPath() + cpn);
-BufferedReader read = new BufferedReader(new InputStreamReader(
-url.openStream()));
-ANTLRInputStream in = new ANTLRInputStream(read);
-FetalLexer lexer = new FetalLexer(in);
-CommonTokenStream tokens = new CommonTokenStream(lexer);
-FetalParser parser = new FetalParser(tokens);
-parser.removeErrorListeners(); // remove ConsoleErrorListener
-parser.addErrorListener(new FetalExceptions()); // add ours
-parser.setErrorHandler(new BailErrorStrategy());
-TransactionContext context = parser.transaction(this);
-}
-Flexible Transaction Language
-(Fetal)
-Commands
-Transaction Commands
-begin
-The 'begin' command defines the begging of the transaction. Every transaction must start with 'begin'.
-end
+
+# Commands
+### Transaction Commands
+
+_**begin**_
+
+The 'begin' command defines the beginning of the transaction. Every transaction must start with 'begin'.
+
+_**end**_
+
 The 'end' command defines the end of the transaction. Every transaction must end with 'end'.
-Accounting Commands
-credit(amount, accountNum)
+
+### Accounting Commands
+
+_**credit(amount, accountNum)**_
+
 The 'credit' command credits the amount defined by amount from the account defined by account. The
-account record should contain a flag that tells the application that it's a debit account and therefore a
+account record should contain a flag that tells the application that it's a debit normal account in order to make a
 credit will decrease the amount.
-ledger('D' | 'C', amount, accountNum, ledgerDescription)
-Each entry needs to be posted to a journal. The 'ledger' command takes 4 arguments; 1.) 'C' or 'D'
-determines whether the ledger entry will be a debit or a credit. 2.) is the amount to be posted. 3.) is the
-account number. 4.) is the description that goes in the ledger record.
-getBalance( accountNum)
+
+_**ledger('D' | 'C', amount, accountNum, ledgerDescription)**_
+
+Each entry needs to be posted to a journal. The 'ledger' command takes 4 arguments; 
+
+1. 'C' or 'D' determines whether the ledger entry will be a debit or a credit. 
+2. is the amount to be posted. 
+3. is the account number. 
+4. is the description that goes in the ledger record.
+
+_**getBalance( accountNum)**_
+
 The 'getBalance' command gets the balance of the account, referred to by accountNum.
-getAmount
+
+
+_**getAmount**_
+
 The 'getAmount' command gets the total charges for all purchased items.
 getTax
 The 'getTax' command gets the total sales tax for all purchased items.
