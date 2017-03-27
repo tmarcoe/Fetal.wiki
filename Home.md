@@ -106,6 +106,13 @@ The 'credit' command credits the amount defined by amount from the account defin
 account record should contain a flag that tells the application that it's a debit normal account in order to make a
 credit will decrease the amount.
 
+_**debit(amount, accountNum)**_
+
+The 'debit' command debits the amount defined by amount from the account defined by account. The
+account record should contain a flag that tells the application that it's a debit normal account in order to make a
+debit will increase the amount.
+
+
 _**ledger('D' | 'C', amount, accountNum, ledgerDescription)**_
 
 Each entry needs to be posted to a journal. The 'ledger' command takes 4 arguments; 
@@ -119,75 +126,119 @@ _**getBalance( accountNum)**_
 
 The 'getBalance' command gets the balance of the account, referred to by accountNum.
 
-
 _**getAmount**_
 
 The 'getAmount' command gets the total charges for all purchased items.
-getTax
+
+_**getTax**_
+
 The 'getTax' command gets the total sales tax for all purchased items.
-getTotalItems
+
+_**getTotalItems**_
+
 The 'getTotalItems' command gets the total number of items purchased.
-Flexible Transaction Language
-(Fetal)
-getAddedCharges
+
+_**getAddedCharges**_
+
 The 'getAddedCharges' gets any additional charges from the sale.
-getShipCharges
+
+_**getShipCharges**_
+
 The 'getShipCharges' command gets the shipping charges.
-setShipCharges
+
+_**setShipCharges**_
+
 The 'setShipCharges' command sets the shipping charges, if the programmer wants Fetal to calculate
 shipping charges.
-setAddedCharges
+
+_**setAddedCharges**_
+
 The 'setAddedCharges' command sets the added charges if the programmer wants Fetal to calculate the
 added charges.
-getDescription
+
+****getDescription****
 The 'getDescription' command gets a baseline description that can be used when posting the financial
 transactions.
-Inventory Commands
-addStock(stockItem, quatity)
+
+### Inventory Commands
+
+_**addStock(stockItem, quantity)**_
+
 The 'addStock' command adds the quantity of stock to inventory, referred to by stockItem.
-depleteStock(stockItem, quatity)
+
+_**depleteStock(stockItem, quatity)**_
+
 The 'depleteStock' command depletes the quantity of stock to inventory, referred to by stockItem.
-Note: depleteStock does not directly take stock out of inventory but it takes stock out committed (see commit stock).
-commitStock(stockItem, quantity)
+
+**Note:** depleteStock does not directly take stock out of inventory but it takes stock out committed (see commit stock).
+
+
+_**commitStock(stockItem, quantity)**_
 The 'commitStock' command takes puts stock in 'committed' status. When an item is purchased and
 before it is shipped, it is set to committed. The after it's shipped, it's taken out of committed.
-Flexible Transaction Language
-(Fetal)
-Receipt Commands
-getItemPrice( String sku)
+
+
+### Receipt Commands
+**Note:** Receipt commands will not work properly if a receipt is not loaded before the rule is loaded.
+
+_**getItemPrice( String sku)**_
+
 The 'getItemPrice' command gets the price of the individual item, referenced by sku.
-getItemTax( String sku)
+
+_**getItemTax( String sku)**_
+
 The 'getItemTax' command gets the tax that is paid on the item, referenced by sku.
-getItemQty( String sku)
+
+_**getItemQty( String sku)**_
+
 The 'getItemQty' command gets the number of items ordered, referenced by sku.
-getLowestItem
+
+_**getLowestItem**_
+
 The 'getLowestItem' command gets the least expensive item on the sales receipt.
-getHighestItem
+
+_**getHighestItem**_
+
 The 'getHighestItem' command gets the most expensive item on the sales receipt.
-commitReceipt
+
+_**commitReceipt**_
+
 The 'commitReceipt' command takes each item on the internal sales receipt and commits it.
-depleteRecipt
+
+_**depleteRecipt**_
+
 The 'depleteRecipt' command depletes each item on the internal sales receipt.
-Date Commands
-today
+
+### Date Commands
+
+_**today**_
+
 The 'today' returns today's date.
-getDays(date start, date end)
+
+_**getDays(date start, date end)**_
+
 The 'getDays' command returns the number of days between the starting date and the ending date.
-dayOfTheWeek(date day)
-Returns a string that represents the day of the week (i.e. “Sun”,
-“Mon”,”Tue”,”Wed”,”Thu”,”Fri”,”Sat”).
-Flexible Transaction Language
-(Fetal)
-Debugging Commands
-getVariableType(String var )
+
+_**dayOfTheWeek(date day)**_
+
+Returns a string that represents the day of the week (i.e. “Sun”, “Mon”, ”Tue” ,”Wed”, ”Thu”, ”Fri”, ”Sat”).
+
+### Debugging Commands
+
+_**getVariableType(String var )**_
+
 The 'getVariableType' command returns the variable, referenced by var, in the form of a string.
-print(Object obj);
-The 'print' command outputs the object referenced by obj to standard out. Debugging Commands
-Miscellaneous
-If Statement
+
+_**print(Object obj);**_
+
+The 'print' command outputs the object referenced by obj to standard out. 
+
+_**If**_ _Statement_
+
 The If statement allows the Fetal script to make decisions. It takes the form of:
+
 If ( condition)
-<fileName>
+    /<fileName/>
 The fileName is the file name of an overlay, who's commands are executed if the condition evaluates to
 true. The condition can contain literals, variables or assignment commands.
 Example:
