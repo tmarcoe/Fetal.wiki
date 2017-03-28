@@ -2,7 +2,7 @@
 
 _(Fetal)_
 
-**Overview**
+**Overview**    
 
 Fetal allows the programmer to encapsulate the accounting transactions and allow them to change
 without effecting the core application. Currently, it is only written in Java but there are plans to expand
@@ -18,8 +18,7 @@ The all of the statements are between 'begin' and 'end' these commands define th
 transaction. Also, every line (except for an 'if' statement) is terminated with a semicolon (';'), which
 defines the end of the statement.
 
-************Integration************
-
+************Integration************    
 The Fetal libraries are designed to work with any database. The way this works is the 'Transaction'
 class is defined as a abstract class. All of commands that require a database, will need to be written for
 the database library of choice. Any function can be overridden if necessary. There are 3 functions for
@@ -27,15 +26,13 @@ loading transactions (also called rules). The first is the main function, the 2n
 kept them separate so you can keep the transactions in one directory and the coupons in another), and
 the 3rd is for loading blocks. Blocks are used by if statements, which will be discussed in detail later.
 
-************Internal Receipt************
-
+************Internal Receipt************    
 Just before loading the rule, the user is required to provide information about the sale. The first step is
 to call 'loadSalesReceipt' and give it a key. The key is the retrieval key for the receipt and it can be in
 the form of String, Integer or Long. Everything is calculated from the sales receipt. This allows the
 library to be used for coupons also. This routine takes your sales receipt and keeps an internal copy.
 
-************Java Integration Helper Methods************
-
+************Java Integration Helper Methods************    
 There are a few helper methods that allow Fetal to be integrated to your application. These manipulate
 the internal Fetal structures so that data can be effectively passed from your application into the Fetal
 script.
@@ -48,73 +45,67 @@ There are 2 internal classes; SalesItem and SalesHeader. SalesHeader is created 
 class is instantiated and SalesItem is used to create line items and add them to a Map called 'items'.
 SalesItem has 3 fields; price (double), tax (double) and qty (int).
 
-_**addSalesItem(key, SalesItem)**_
+_**addSalesItem(key, SalesItem)**_    
 The add sales item method will add a SalesItem object to the internal sales receipt and increment sum
 the fields in the SalesHeader object.
 
-_**loadSalesReceipt(key)**_
+_**loadSalesReceipt(key)**_    
 Load sales receipt populates Fetal's internal sales receipt. The key is used to retrieve the sales receipt
 from the database and it can be either a string, an integer or a long. To use this class, obtain a list of
 database records (List<?>), instantiate a SalesItem object, populate the SalesItem fields and call
 'addSalesItem' using the SalesItem object and the key (usually the SKU). The key is used to load
 specific items from the sales receipt.
 
-_**setFilePath(String FilePath)**_
+_**setFilePath(String FilePath)**_    
 The 'setFilePath' method is used just before loading a rule or a coupon to tell Fetal where to get the
 script file.
 
-_**loadRule(String rule)**_
+_**loadRule(String rule)**_    
 The 'loadRule' method loads the script commands that are stored in a file name called 'rule'. Generally,
 this method is overridden but it does not need to be.
 
-_**loadCoupon(String coupon)**_
+_**loadCoupon(String coupon)**_    
 The 'loadCoupon' method loads a coupon file that is called 'coupon'. As with the 'loadRule' method, the
 'loadCoupon' method is generally overridden but does not need to be.
 
-_**clearSalesItems()**_
+_**clearSalesItems()**_    
 The 'clearSalesItems' method cleans out Fetal's internal fields and starts the programmer off with a
 clean slate. If this is not called, receipts from the previous call can “leak” into the current call.
 
-_**clearVariables()**_
+_**clearVariables()**_    
 The 'clearVairables' method clears all of the internal variables. After calling this method, no named
 variables will exist.
 
-_**addVariable(String name, String type, Object value )**_
+_**addVariable(String name, String type, Object value )**_    
 The 'addVariable' method allows variables to be added to the script externally. The arguments name, is
 Flexible Transaction Language (Fetal) the name of the variable, type is the type of the variable and value is the assigned value.
 
 The types of variables are double, long, string and date.
-Flexible Transaction Language(Fetal)
 
 
-# Commands
-### Transaction Commands
+# Commands    
+### Transaction Commands    
 
-_**begin**_
-
+_**begin**_    
 The 'begin' command defines the beginning of the transaction. Every transaction must start with 'begin'.
 
-_**end**_
-
+_**end**_    
 The 'end' command defines the end of the transaction. Every transaction must end with 'end'.
 
-### Accounting Commands
+### Accounting Commands    
 
-_**credit(amount, accountNum)**_
-
+_**credit(amount, accountNum)**_    
 The 'credit' command credits the amount defined by amount from the account defined by account. The
 account record should contain a flag that tells the application that it's a debit normal account in order to make a
 credit will decrease the amount.
 
-_**debit(amount, accountNum)**_
-
+_**debit(amount, accountNum)**_   
 The 'debit' command debits the amount defined by amount from the account defined by account. The
 account record should contain a flag that tells the application that it's a debit normal account in order to make a
 debit will increase the amount.
 
 
-_**ledger('D' | 'C', amount, accountNum, ledgerDescription)**_
-
+_**ledger('D' | 'C', amount, accountNum, ledgerDescription)**_    
 Each entry needs to be posted to a journal. The 'ledger' command takes 4 arguments; 
 
 1. 'C' or 'D' determines whether the ledger entry will be a debit or a credit. 
@@ -122,243 +113,231 @@ Each entry needs to be posted to a journal. The 'ledger' command takes 4 argumen
 3. is the account number. 
 4. is the description that goes in the ledger record.
 
-_**getBalance( accountNum)**_
+_**getBalance( accountNum)**_    
+The 'getBalance' command gets the balance of the account, referred to by accountNum.    
 
-The 'getBalance' command gets the balance of the account, referred to by accountNum.
+_**getAmount**_    
+The 'getAmount' command gets the total charges for all purchased items.    
 
-_**getAmount**_
+_**getTax**_    
+The 'getTax' command gets the total sales tax for all purchased items.    
 
-The 'getAmount' command gets the total charges for all purchased items.
+_**getTotalItems**_    
+The 'getTotalItems' command gets the total number of items purchased.    
 
-_**getTax**_
+_**getAddedCharges**_    
+The 'getAddedCharges' gets any additional charges from the sale.    
 
-The 'getTax' command gets the total sales tax for all purchased items.
+_**getShipCharges**_    
+The 'getShipCharges' command gets the shipping charges.   
 
-_**getTotalItems**_
-
-The 'getTotalItems' command gets the total number of items purchased.
-
-_**getAddedCharges**_
-
-The 'getAddedCharges' gets any additional charges from the sale.
-
-_**getShipCharges**_
-
-The 'getShipCharges' command gets the shipping charges.
-
-_**setShipCharges**_
-
+_**setShipCharges**_    
 The 'setShipCharges' command sets the shipping charges, if the programmer wants Fetal to calculate
-shipping charges.
+shipping charges.    
 
-_**setAddedCharges**_
-
+_**setAddedCharges**_     
 The 'setAddedCharges' command sets the added charges if the programmer wants Fetal to calculate the
-added charges.
+added charges.    
 
-****getDescription****
+****getDescription****    
 The 'getDescription' command gets a baseline description that can be used when posting the financial
-transactions.
+transactions.    
 
-### Inventory Commands
+### Inventory Commands    
 
-_**addStock(stockItem, quantity)**_
+_**addStock(stockItem, quantity)**_    
+The 'addStock' command adds the quantity of stock to inventory, referred to by stockItem.    
 
-The 'addStock' command adds the quantity of stock to inventory, referred to by stockItem.
-
-_**depleteStock(stockItem, quatity)**_
-
-The 'depleteStock' command depletes the quantity of stock to inventory, referred to by stockItem.
-
+_**depleteStock(stockItem, quatity)**_    
+The 'depleteStock' command depletes the quantity of stock to inventory, referred to by stockItem.    
 **Note:** depleteStock does not directly take stock out of inventory but it takes stock out committed (see commit stock).
 
 
-_**commitStock(stockItem, quantity)**_
+_**commitStock(stockItem, quantity)**_    
 The 'commitStock' command takes puts stock in 'committed' status. When an item is purchased and
-before it is shipped, it is set to committed. The after it's shipped, it's taken out of committed.
+before it is shipped, it is set to committed. The after it's shipped, it's taken out of committed.     
 
 
 ### Receipt Commands
 **Note:** Receipt commands will not work properly if a receipt is not loaded before the rule is loaded.
 
-_**getItemPrice( String sku)**_
+_**getItemPrice( String sku)**_    
+The 'getItemPrice' command gets the price of the individual item, referenced by sku.    
 
-The 'getItemPrice' command gets the price of the individual item, referenced by sku.
+_**getItemTax( String sku)**_    
+The 'getItemTax' command gets the tax that is paid on the item, referenced by sku.    
 
-_**getItemTax( String sku)**_
-
-The 'getItemTax' command gets the tax that is paid on the item, referenced by sku.
-
-_**getItemQty( String sku)**_
-
+_**getItemQty( String sku)**_    
 The 'getItemQty' command gets the number of items ordered, referenced by sku.
 
-_**getLowestItem**_
+_**getLowestItem**_    
+The 'getLowestItem' command gets the least expensive item on the sales receipt.     
 
-The 'getLowestItem' command gets the least expensive item on the sales receipt.
+_**getHighestItem**_    
+The 'getHighestItem' command gets the most expensive item on the sales receipt.    
 
-_**getHighestItem**_
+_**commitReceipt**_    
+The 'commitReceipt' command takes each item on the internal sales receipt and commits it.    
 
-The 'getHighestItem' command gets the most expensive item on the sales receipt.
-
-_**commitReceipt**_
-
-The 'commitReceipt' command takes each item on the internal sales receipt and commits it.
-
-_**depleteRecipt**_
-
-The 'depleteRecipt' command depletes each item on the internal sales receipt.
+_**depleteRecipt**_    
+The 'depleteRecipt' command depletes each item on the internal sales receipt.    
 
 ### Date Commands
 
-_**today**_
+_**today**_    
+The 'today' returns today's date.     
 
-The 'today' returns today's date.
+_**getDays(date start, date end)**_    
+The 'getDays' command returns the number of days between the starting date and the ending date.    
 
-_**getDays(date start, date end)**_
-
-The 'getDays' command returns the number of days between the starting date and the ending date.
-
-_**dayOfTheWeek(date day)**_
-
-Returns a string that represents the day of the week (i.e. “Sun”, “Mon”, ”Tue” ,”Wed”, ”Thu”, ”Fri”, ”Sat”).
+_**dayOfTheWeek(date day)**_    
+Returns a string that represents the day of the week (i.e. “Sun”, “Mon”, ”Tue” ,”Wed”, ”Thu”, ”Fri”, ”Sat”).    
 
 ### Debugging Commands
 
-_**getVariableType(String var )**_
+_**getVariableType(String var )**_    
+The 'getVariableType' command returns the variable, referenced by var, in the form of a string.    
 
-The 'getVariableType' command returns the variable, referenced by var, in the form of a string.
+_**print(Object obj);**_    
+The 'print' command outputs the object referenced by obj to standard out.     
 
-_**print(Object obj);**_
+_**If**_ _Statement_     
+The If statement allows the Fetal script to make decisions. It takes the form of:    
 
-The 'print' command outputs the object referenced by obj to standard out. 
+    If (condition)    
+        <fileName>    
 
-_**If**_ _Statement_
-
-The If statement allows the Fetal script to make decisions. It takes the form of:
-
-If ( condition)
-    /<fileName/>
 The fileName is the file name of an overlay, who's commands are executed if the condition evaluates to
 true. The condition can contain literals, variables or assignment commands.
+
 Example:
+
 string skuNum = "00990095";
+
 long minimum = 5;
-if (getItemQty(skuNum) >= minimum)
-<block.trans>
+
+    if (getItemQty(skuNum) >= minimum)  
+        <block.trans>
 This script gets the item quantity for SKU number "00990095". If more than 5 were purchased, it
 executes overlay 'block.trans'.
-The comparison operators are as follows:
-== Equals
-!= Not Equal
-> Greater than
-< Less than
->= Greater than or equal to
-<= Less than or equal to
-Flexible Transaction Language
-(Fetal)
-Conditions can be added together by using logical separators.
-|| Or
-&& And
-^^ Exclusive or
+
+The comparison operators are as follows:  
+* == Equals  
+* != Not Equal  
+* `>` Greater than  
+* `<` Less than  
+* `>=` Greater than or equal to  
+* `<=` Less than or equal to  
+
+Conditions can be added together by using logical separators;
+* || Or
+* && And
+* ^^ Exclusive or
+
 The || means that if condition 'A' is true OR condition 'B', the statement evaluates to true.
+
 The && means that condition 'A' AND condition 'B' must be true to evaluate to true.
+
 The ^^ is a special case. It means that either condition 'A' OR 'B' can be true but not both, or the
 condition evaluates to false.
-Lets go back to our original example... but with an added twist.
-string skuNum = "00990095";
-long minimum = 5;
-if (getItemQty(skuNum) >= minimum && getTotalItems >= 12)
-<block.trans>
+
+Lets go back to our original example... but with an added twist.    
+string skuNum = "00990095";    
+long minimum = 5;    
+    if (getItemQty(skuNum) >= minimum && getTotalItems >= 12)    
+        <block.trans>    
+
 Now the overlay will only be loaded if the person ordered 5 or more, and the total number of items was
-12 or more.
-Lets try it with an OR:
-string skuNum = "00990095";
-long minimum = 5;
-if (getItemQty(skuNum) >= minimum || getTotalItems >= 12)
-<block.trans>
+12 or more.    
+Lets try it with an OR:    
+    string skuNum = "00990095";    
+    long minimum = 5;    
+    if (getItemQty(skuNum) >= minimum || getTotalItems >= 12)    
+        <block.trans>    
+
 Now the overlay is loaded if the person ordered 5 or more, OR if they purchased 12 or more items.
 ...and now with Exclusive OR:
 string skuNum = "00990095";
 long minimum = 5;
-if (getItemQty(skuNum) >= minimum ^^ getTotalItems >= 12)
-<block.trans>
+    if (getItemQty(skuNum) >= minimum ^^ getTotalItems >= 12)
+        <block.trans>    
 Now the overlay is loaded if the person ordered 5 or more, OR if they purchased 12 or more items, but
-not both.
-Flexible Transaction Language
-(Fetal)
-You can also use parentheses to encapsulate the conditions:
-string skuNum = "00990095";
-long minimum = 5;
-if ((getItemQty(skuNum) >= minimum) && (getTotalItems >= 12) || (getHighestItem >= 100.0) )
-<block.trans>
+not both.    
+
+You can also use parentheses to encapsulate the conditions:    
+string skuNum = "00990095";    
+long minimum = 5;    
+    if ((getItemQty(skuNum) >= minimum) && (getTotalItems >= 12) || (getHighestItem >= 100.0) )
+        <block.trans>    
+
 In this case, the overlay is loaded if the person ordered 5 or more, and has 12 or more items, or they
-have an item that costs $100 or more.
-Blocks do not start with begin and end but they are contained between '{' and '}'.
-{
-double couponValue = getItemPrice(skuNum) * -1.0;
-double couponTax = getItemTax(skuNum) * -1.0;
-}
-There's one more feature...
-We can add an 'else' clause. The 'else' clause will execute a block if the 'if' condition evaluates to false.
-So now we have:
-if ((getItemQty(skuNum) >= minimum) && (getTotalItems >= 12) || (getHighestItem >= 100.0) )
-<block.trans>
-else
-<block2.trans>
+have an item that costs $100 or more.    
+
+Blocks do not start with begin and end but they are contained between '{' and '}'.    
+    {
+        double couponValue = getItemPrice(skuNum) * -1.0;
+        double couponTax = getItemTax(skuNum) * -1.0;
+    }
+
+There's one more feature...    
+We can add an 'else' clause. The 'else' clause will execute a block if the 'if' condition evaluates to false.    
+So now we have:    
+    if ((getItemQty(skuNum) >= minimum) && (getTotalItems >= 12) || (getHighestItem >= 100.0) )
+        <block.trans>
+    else
+        <block2.trans>
+
 If the statement evaluates to true, 'block.trans' is loaded and executed. If the statement evaluates to
-false, 'block2.trans' is loaded.
-As you can see, it can get quite complex.
-Flexible Transaction Language
-(Fetal)
+false, 'block2.trans' is loaded.    
+As you can see, it can get quite complex.   
+
 Variable Definitions
-Fetal allows 6 types of variables (only 5 are in use currently): Long, Double, Percentage, String, Date,
-Boolean. (Boolean is targeted for future expansion).
-Long
-The long variable type is the simplest. It's a number with no decimal (example 5).
-Double
-The double variable type has a decimal and at least one decimal place afterwards. (example 5.0).
-Percentage
-A percentage variable is simply a double (and defined as a double) but when the literal has a '%', the
-number is automatically divided by 100. (for example 20% is converted to .2).
-String
+Fetal allows 6 types of variables: Long, Double, Percentage, String, Date,
+Boolean. 
+   
+_**Long**_    
+The long variable type is the simplest. It's a number with no decimal (example 5).    
+
+_**Double**_    
+A Double is s double precision decimal (example 5.00).    
+ 
+_**String**_    
 A string variable is always quoted (“”). Strings can be concatenated with others strings are even
-numbers or functions.
-Date
-The date variable is always in the form YYYY-MM-DD (for example, 2017-02-01).
-Boolean
-The boolean variable can only be true of false.
-Flexible Transaction Language
-(Fetal)
-Sample script:
-/********************************************************
-* Internet sales
-********************************************************/
-begin
-string cash = "1000"; // Cash account
-string sales = "1009"; // Sales account
-string taxAcc = "1010"; // Sales Tax account
-string shipAcc = "1013"; // Shipping account
-double amt = getAmount; // Amount without tax
-double ship = getShipCharges;
-amt += getAddedCharges; // Get any additional charges
-double tax = getTax; // Sales tax
-double total = amt + tax + ship;
-/****************************************************************
-* These are the various descriptions for the ledger
-*****************************************************************/
-string desc = getDescription;
-string cashDesc = desc + " total with tax";
-string salesDesc = desc + " without tax";
-string taxDesc = desc + " tax";
-string shipDesc = desc + " shipping."
-debit(total, cash); // Debit Cash
-ledger(D, total, cash, cashDesc); // Ledger it
-credit(amt, sales); // Credit sales the amount
-ledger(C, amt, sales, salesDesc); // Ledger it
-credit(tax, taxAcc); // Credit tax
-ledger(C, tax, taxAcc, taxDesc); // Ledger it
-credit(ship, shipAcc); // Add Shipping charges
-ledger(C, ship, shipAcc, shipDesc);
-commitReceipt; // Set all of the items on the receipt to commited
-end
+numbers or functions.    
+
+_**Date**_
+The date variable is always in the form YYYY-MM-DD (for example, 2017-02-01).    
+
+_**Boolean**_
+The boolean variable can only be true of false.    
+
+Sample script:    
+
+    begin    
+        string cash = "1000"; // Cash account    
+        string sales = "1009"; // Sales account    
+        string taxAcc = "1010"; // Sales Tax account    
+        string shipAcc = "1013"; // Shipping account    
+        double amt = getAmount; // Amount without tax    
+        double ship = getShipCharges;    
+        amt += getAddedCharges; // Get any additional charges    
+        double tax = getTax; // Sales tax    
+        double total = amt + tax + ship;    
+        /****************************************************************    
+        * These are the various descriptions for the ledger    
+        *****************************************************************/    
+        string desc = getDescription;    
+        string cashDesc = desc + " total with tax";    
+        string salesDesc = desc + " without tax";    
+        string taxDesc = desc + " tax";    
+        string shipDesc = desc + " shipping."    
+        debit(total, cash); // Debit Cash    
+        ledger(D, total, cash, cashDesc); // Ledger it    
+        credit(amt, sales); // Credit sales the amount    
+        ledger(C, amt, sales, salesDesc); // Ledger it    
+        credit(tax, taxAcc); // Credit tax    
+        ledger(C, tax, taxAcc, taxDesc); // Ledger it    
+        credit(ship, shipAcc); // Add Shipping charges    
+        ledger(C, ship, shipAcc, shipDesc);    
+        commitReceipt; // Set all of the items on the receipt to commited    
+    end    
