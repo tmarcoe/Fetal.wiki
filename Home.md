@@ -81,6 +81,12 @@ _**loadCoupon(String coupon)**_
 The 'loadCoupon' method loads a coupon file that is called 'coupon'. As with the 'loadRule' method, the
 'loadCoupon' method is generally overridden but does not need to be.
 
+_**addVariable(String name, String type, Object value )**_    
+The 'addVariable' method allows variables to be added to the script externally. The arguments name, is
+Flexible Transaction Language (Fetal) the name of the variable, type is the type of the variable and value is the assigned value.
+
+**Note:** It is not recommended to use the next 2 methods. They are here for any special cases. Instead, it is recommended to use the 'initTransaction()' methods. The 'initTransaction()' method calls these next 2 methods.
+
 _**clearSalesItems()**_    
 The 'clearSalesItems' method cleans out Fetal's internal fields and starts the programmer off with a
 clean slate. If this is not called, receipts from the previous call can “leak” into the current call.
@@ -88,10 +94,6 @@ clean slate. If this is not called, receipts from the previous call can “leak�
 _**clearVariables()**_    
 The 'clearVairables' method clears all of the internal variables. After calling this method, no named
 variables will exist.
-
-_**addVariable(String name, String type, Object value )**_    
-The 'addVariable' method allows variables to be added to the script externally. The arguments name, is
-Flexible Transaction Language (Fetal) the name of the variable, type is the type of the variable and value is the assigned value.
 
 The types of variables are double, long, string and date.
 
