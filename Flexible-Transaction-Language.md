@@ -238,12 +238,11 @@ true. The condition can contain literals, variables or assignment commands.
 
 Example:
 
-string skuNum = "00990095";
-
-long minimum = 5;
-
+    string skuNum = "00990095";    
+    long minimum = 5;    
     if (getItemQty(skuNum) >= minimum)  
-        <block.trans>
+        <block.trans>    
+
 This script gets the item quantity for SKU number "00990095". If more than 5 were purchased, it
 executes overlay 'block.trans'.
 
@@ -267,15 +266,17 @@ The && means that condition 'A' AND condition 'B' must be true to evaluate to tr
 The ^^ is a special case. It means that either condition 'A' OR 'B' can be true but not both, or the
 condition evaluates to false.
 
-Lets go back to our original example... but with an added twist.    
-string skuNum = "00990095";    
-long minimum = 5;    
+Lets go back to our original example... but with an added twist.  
+  
+    string skuNum = "00990095";    
+    long minimum = 5;    
     if (getItemQty(skuNum) >= minimum && getTotalItems >= 12)    
         <block.trans>    
 
 Now the overlay will only be loaded if the person ordered 5 or more, and the total number of items was
 12 or more.    
 Lets try it with an OR:    
+
     string skuNum = "00990095";    
     long minimum = 5;    
     if (getItemQty(skuNum) >= minimum || getTotalItems >= 12)    
@@ -283,17 +284,20 @@ Lets try it with an OR:
 
 Now the overlay is loaded if the person ordered 5 or more, OR if they purchased 12 or more items.
 ...and now with Exclusive OR:
-string skuNum = "00990095";
-long minimum = 5;
-    if (getItemQty(skuNum) >= minimum ^^ getTotalItems >= 12)
+
+    string skuNum = "00990095";    
+    long minimum = 5;    
+    if (getItemQty(skuNum) >= minimum ^^ getTotalItems >= 12)    
         <block.trans>    
+
 Now the overlay is loaded if the person ordered 5 or more, OR if they purchased 12 or more items, but
 not both.    
 
 You can also use parentheses to encapsulate the conditions:    
-string skuNum = "00990095";    
-long minimum = 5;    
-    if ((getItemQty(skuNum) >= minimum) && (getTotalItems >= 12) || (getHighestItem >= 100.0) )
+
+    string skuNum = "00990095";    
+    long minimum = 5;    
+    if ((getItemQty(skuNum) >= minimum) && (getTotalItems >= 12) || (getHighestItem >= 100.0) )    
         <block.trans>    
 
 In this case, the overlay is loaded if the person ordered 5 or more, and has 12 or more items, or they
@@ -307,11 +311,12 @@ Blocks do not start with begin and end but they are contained between '{' and '}
 
 There's one more feature...    
 We can add an 'else' clause. The 'else' clause will execute a block if the 'if' condition evaluates to false.    
-So now we have:    
-    if ((getItemQty(skuNum) >= minimum) && (getTotalItems >= 12) || (getHighestItem >= 100.0) )
-        <block.trans>
+So now we have:   
+  
+    if ((getItemQty(skuNum) >= minimum) && (getTotalItems >= 12) || (getHighestItem >= 100.0) )    
+        <block.trans>    
     else
-        <block2.trans>
+        <block2.trans>    
 
 If the statement evaluates to true, 'block.trans' is loaded and executed. If the statement evaluates to
 false, 'block2.trans' is loaded.    
