@@ -20,17 +20,14 @@ defines the end of the statement.
 
 ************Integration************    
 The Fetal libraries are designed to work with any database. The way this works is the 'Transaction'
-class is defined as a abstract class. All of commands that require a database, will need to be written for
-the database library of choice. Any function can be overridden if necessary. There are 3 functions for
-loading transactions (also called rules). The first is the main function, the 2nd is for loading coupons (I
-kept them separate so you can keep the transactions in one directory and the coupons in another), and
-the 3rd is for loading blocks. Blocks are used by if statements, which will be discussed in detail later.
+class is defined as a abstract class. All of commands that require a method that's specific to your application, 
+will need to be Overridden. Any function can be overridden if necessary. Before posting any information to Fetal, _**'initTransaction()'**_ must be called. The _'initTransaction'_ method initializes all the internal fields and tells the program where to find the properties file.
 
 ************Internal Receipt************    
 Just before loading the rule, the user is required to provide information about the sale. The first step is
-to call 'loadSalesReceipt' and give it a key. The key is the retrieval key for the receipt and it can be in
-the form of String, Integer or Long. Everything is calculated from the sales receipt. This allows the
-library to be used for coupons also. This routine takes your sales receipt and keeps an internal copy.
+to call _'loadSalesReceipt()'_ and give it a key. The key is the retrieval key for the receipt and it can be in
+the form of String, Integer or Long. All sales information is calculated from the sales receipt. This allows the
+library to be used for coupons also. This routine takes your sales receipt and keeps an internal copy. You can use Fetal without loading the sales receipt but then the receipt functions will return a '0' or a null string.
 
 ************Java Integration Helper Methods************    
 There are a few helper methods that allow Fetal to be integrated to your application. These manipulate
@@ -39,8 +36,7 @@ script.
 
 Once you instantiate a transaction class, you can also pass data in using the addVariable command.
 All of the methods are contained in an abstract class called Transaction. Extend this class to use the
-Fetal script. The programmer will need to create any classes that use a database.
-Flexible Transaction Language (Fetal)
+Fetal script. The programmer will need to create any classes that use a database. 
 There are 2 internal classes; SalesItem and SalesHeader. SalesHeader is created when the Transaction
 class is instantiated and SalesItem is used to create line items and add them to a Map called 'items'.
 SalesItem has 3 fields; price (double), tax (double) and qty (int).
