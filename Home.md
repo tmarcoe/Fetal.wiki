@@ -37,7 +37,7 @@ _(fetal.properties)_
     companyName = Peachy's Coffee    
 
 Notice the 3 URL's, which correspond to 3 different types of transaction files:    
-* The first type is the most common transaction (also known as rule).
+* The first type is the most common type of transaction (also known as a rule).
 * The 2nd are to process coupons
 * The 3rd is only used internally, called a block _(see 'if' statement)_.
 
