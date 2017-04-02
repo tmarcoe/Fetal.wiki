@@ -32,18 +32,19 @@ library to be used for coupons also. This routine takes your sales receipt and k
 ************Java Integration Helper Methods************    
 There are a few helper methods that allow Fetal to be integrated to your application. These manipulate
 the internal Fetal structures so that data can be effectively passed from your application into the Fetal
-script.
+script. 
 
-Once you instantiate a transaction class, you can also pass data in using the addVariable command.
+Once you instantiate a transaction class, you can also pass data in using the addVariable command. 
 All of the methods are contained in an abstract class called Transaction. Extend this class to use the
 Fetal script. The programmer will need to create any classes that use a database. 
 There are 2 internal classes; SalesItem and SalesHeader. SalesHeader is created when the Transaction
 class is instantiated and SalesItem is used to create line items and add them to a Map called 'items'.
-SalesItem has 3 fields; price (double), tax (double) and qty (int).
+SalesItem has 3 fields; price (double), tax (double) and qty (int).    
+**Note:** All of the aforementioned methods should only be called after the _'initTransaction()'_ method.
 
 _**addSalesItem(key, SalesItem)**_    
 The add sales item method will add a SalesItem object to the internal sales receipt and increment sum
-the fields in the SalesHeader object.
+the fields in the SalesHeader object. 
 
 _**loadSalesReceipt(key)**_    
 Load sales receipt populates Fetal's internal sales receipt. The key is used to retrieve the sales receipt
