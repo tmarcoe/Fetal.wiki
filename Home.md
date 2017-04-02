@@ -204,7 +204,18 @@ _**getDays(date start, date end)**_
 The 'getDays' command returns the number of days between the starting date and the ending date.    
 
 _**dayOfTheWeek(date day)**_    
-Returns a string that represents the day of the week (i.e. “Sun”, “Mon”, ”Tue” ,”Wed”, ”Thu”, ”Fri”, ”Sat”).    
+The 'dayOfTheWeek' command returns a string that represents the day of the week (i.e. “Sun”, “Mon”, ”Tue” ,”Wed”, ”Thu”, ”Fri”, ”Sat”).    
+
+### Currency Exchange Commands    
+
+_**getRate(string targetCurrency)**_    
+The 'getRate' command gets the exchange rate from the the base (or default) currency and the target currency. For example, if the base currency is 'USD' and the target currency is 'PHP' (a ratio of about 50 to 1) then calling this function would give you a rate of about 50. 
+
+_**getBaseCurrency**_
+The 'getBaseCurrency' command gets the base currency that was previously set for this application.
+
+_**lastRefreshDate**_
+The 'lastRefreshDate' commands gets the last date that the currency exchange file was refreshed.
 
 ### Debugging Commands
 
