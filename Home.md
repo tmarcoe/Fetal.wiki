@@ -18,29 +18,45 @@ The all of the statements are between 'begin' and 'end' these commands define th
 transaction. Also, every line (except for an 'if' statement) is terminated with a semicolon (';'), which
 defines the end of the statement.
 
-************Integration************    
+************Setup and Integration************    
 The Fetal libraries are designed to work with any database. The way this works is the 'Transaction'
 class is defined as a abstract class. All of commands that require a method that's specific to your application, 
 will need to be Overridden. Any function can be overridden if necessary. Before posting any information to Fetal, _**'initTransaction()'**_ must be called. The _'initTransaction'_ method initializes all the internal fields and tells the program where to find the properties file.
 
+************Properties File************
+The properties file and location are passed in when the developer initializes a transaction. By convention, the properties file is fetal.properties but the name and URL can be anything. 
+A Sample properties file would look like this:    
+
+_(fetal.properties)_    
+
+    transactionUrl = file:///Repository/transactions/    
+    couponUrl = file:///Repository/coupons/    
+    blockUrl = file:///Repository/coupons/    
+    currencyUrl = http://api.fixer.io/latest?base    
+    baseCurrency = PHP    
+    companyName = Peachy's Coffee    
+
+Notice the 3 URL's, which correspond to 3 different types of transaction files:    
+* The first type is the most common transaction (also known as rule).
+* The 2nd are to process coupons
+* The 3rd is only used internally, called a block _(see 'if' statement)_.
+
 ************Internal Receipt************    
-Just before loading the rule, the user is required to provide information about the sale. The first step is
-to call _'loadSalesReceipt()'_ and give it a key. The key is the retrieval key for the receipt and it can be in
-the form of String, Integer or Long. All sales information is calculated from the sales receipt. This allows the
-library to be used for coupons also. This routine takes your sales receipt and keeps an internal copy. You can use Fetal without loading the sales receipt but then the receipt functions will return a '0' or a null string.
+After 'initTransaction()' is called and just before loading the rule, the user is required to provide information about the sale if any receipt functions are to be used. The first step is to call _'loadSalesReceipt()'_ and give it a key. The key is the retrieval key for the receipt and it can be in the form of String, Integer or Long. All sales information is calculated from the sales receipt. This allows the library to be used for coupons also. This routine takes your sales receipt and keeps an internal copy. If you use Fetal without loading the sales receipt but then the receipt functions will return a '0' or a null string.
 
 ************Java Integration Helper Methods************    
 There are a few helper methods that allow Fetal to be integrated to your application. These manipulate
 the internal Fetal structures so that data can be effectively passed from your application into the Fetal
 script. 
 
-Once you instantiate a transaction class, you can also pass data in using the addVariable command. 
-All of the methods are contained in an abstract class called Transaction. Extend this class to use the
-Fetal script. The programmer will need to create any classes that use a database. 
-There are 2 internal classes; SalesItem and SalesHeader. SalesHeader is created when the Transaction
-class is instantiated and SalesItem is used to create line items and add them to a Map called 'items'.
+Once you instantiate a transaction class, you can also pass data in using the _'addVariable()'_ method. 
+There are 2 internal classes; _SalesItem_ and _SalesHeader_. _SalesHeader_ is created when the Transaction
+class is instantiated and _SalesItem_ is used to create line items and add them to a Map called 'items'.
 SalesItem has 3 fields; price (double), tax (double) and qty (int).    
 **Note:** All of the aforementioned methods should only be called after the _'initTransaction()'_ method.
+
+_**initTransaction(propertiesUrl)**_
+As mentioned earlier, this method must be called before anything else, since it clears all internal structures. Also, Fetal needs to know where to find the properties file, which is passed into the method ('propertiesUrl'). The propertiesUrl parameter is a simple string but it needs to be in the URL form (see Fetal properties example). It also does not need to reside on the same computer. It can be at any accessible location on the network.
 
 _**addSalesItem(key, SalesItem)**_    
 The add sales item method will add a SalesItem object to the internal sales receipt and increment sum
