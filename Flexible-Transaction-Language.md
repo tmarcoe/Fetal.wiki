@@ -335,7 +335,7 @@ _**Date**_
 The date variable is always in the form YYYY-MM-DD (for example, 2017-02-01).    
 
 _**Boolean**_
-The boolean variable can only be true of false.    
+The boolean variable can only be true or false.    
 
 Sample script:    
 
