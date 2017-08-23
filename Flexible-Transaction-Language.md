@@ -132,4 +132,68 @@ This is done with the command 'loadRule(ruleName)' where 'ruleName' is the file 
 _**Close the transaction**_
 This is done at the very last. It clears out the variables and the alias map to ready the
 transaction object for the next transaction. This is necessary when the Fetal engine stays
-alive, like in the case of Spring framework, where the TransactionService is autowired.
+alive, like in the case of Spring framework, where the TransactionService is autowired.   
+
+# Commands   
+_**Transaction Commands**_   
+
+**begin**
+The 'begin' command defines the beginning of the transaction. Every transaction must start with 'begin'.   
+
+**end**
+This command commits the transaction. If end is not called, no updates will remain in the
+database.   
+
+_**Accounting Commands**_   
+
+**credit(amount, accountNum)**   
+The 'credit' command credits the amount defined by amount from the account defined by 'account'. The account record should contain a flag that tells the application that it's a debit normal account in order to make a credit will decrease the amount.  
+
+**debit(amount, accountNum)**
+The 'debit' command debits the amount defined by amount from the account defined by account. The account record should contain a flag that tells the application that it's a debit normal account in order to make a debit will increase the amount.   
+
+**ledger('D' | 'C', amount, accountNum, ledgerDescription)**   
+Each entry needs to be posted to a journal. The 'ledger' command takes 4 arguments;
+1.'C' or 'D' determines whether the ledger entry will be a debit or a credit.   
+2.is the amount to be posted.   
+3.is the account number.   
+4.is the description that goes in the ledger record. (see getDescription)   
+
+**getBalance( accountNum)**
+The 'getBalance' command gets the balance of the account, referred to by accountNum.   
+
+**getDescription**
+The 'getDescription' command gets a baseline description that can be used when posting the financial transactions.
+
+_**Date Commands**_
+**today**   
+The 'today' returns today's date.   
+
+**getDays(date start, date end)**   
+The 'getDays' command returns the number of days between the starting date and the ending date.   
+
+**dayOfTheWeek(date day)**   
+The 'dayOfTheWeek' command returns a string that represents the day of the week (i.e. “Sun”, “Mon”, ”Tue” ,”Wed”, ”Thu”, ”Fri”, ”Sat”).   
+
+**getCalendarDay(date date)**
+The 'getCalendarDay' command returns a number that represents the day of the month as per the date that's passed in.   
+
+getMonth(date date)
+The 'getMonth' command returns the month (January = 1, December = 12) as per the date
+that's passed in.
+getYear(date date)
+The 'getYear' command returns the year as per the date that's passed in.
+Misc Commands
+MapFile: “mapfile.xml”
+This command maps the account numbers to names, as contained in the map file. This allows
+account names to be used instead of account numbers and it makes the script more
+readable.
+alias( accountNumber, accountName)
+Alias a single accountNumber to an accountName.
+import(classPath)
+The 'import(classPath)' imports and object into the script. This allows the methods from the
+class to be called within the script.
+Once an object is imported in (it can also be publish from the calling method), the methods
+can be invoked by calling object.method( any arguments go here).
+lookup(daoObject, string sql)
+The 'lookup' command executes the sql against the daoObject.
