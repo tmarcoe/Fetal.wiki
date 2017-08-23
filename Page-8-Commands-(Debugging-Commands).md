@@ -20,9 +20,9 @@ Example:
 This script gets the item quantity for SKU number "00990095". If more than 5 were purchased, it executes overlay 'block.trans'.   
 
 The comparison operators are as follows:   
-       == Equals   
-       != Not Equal   
-       >  Greater than   
-       <  Less than   
-       >= Greater than or equal to   
-       <= Less than or equal to   
+* == Equals   
+* != Not Equal   
+* >  Greater than   
+* <  Less than   
+* >= Greater than or equal to   
+* <= Less than or equal to   
