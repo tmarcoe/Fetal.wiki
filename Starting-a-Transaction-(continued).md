@@ -11,9 +11,9 @@ have:
 `decimal amt = register.getAmount(); // Amount of purchase`   
 `decimal tax = register.getTax(); // Sales tax on inventory purchase`   
 `string desc = getDescription; // Description of the ledger`   
-``   
+  
 `decimal total = amt + tax; // Total amount sale + tax`   
-``
+ 
 `credit(total, cash);`   
 `string cashDesc = desc + “ Credit the cash account”;`  
 `ledger(C, total, cash, cashDesc); // Record in the ledger`   
