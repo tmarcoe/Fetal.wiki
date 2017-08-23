@@ -24,5 +24,5 @@ The comparison operators are as follows:
 * != Not Equal   
 * &gt;  Greater than   
 * &lt;  Less than   
-* >= Greater than or equal to   
-* <= Less than or equal to   
+* &gt;= Greater than or equal to   
+* &lt;= Less than or equal to   
