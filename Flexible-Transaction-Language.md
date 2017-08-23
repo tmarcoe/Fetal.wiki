@@ -2,26 +2,46 @@
 
 _(Fetal)_
 
-**Overview**    
+**Abstract**
 
-Fetal allows the programmer to encapsulate the accounting transactions and allow them to change
-without effecting the core application. Currently, it is only written in Java but there are plans to expand
-it to other languages. The account functions are biased towards e-Commerce, but there are plans to add
-time based and labor based functions as well.
-Basic functionality
+Corporations are in constant change. Companies merge and split off, joint ventures form and
+dissolve, CFO's come and go. Picture a company with a website, we'll call it 'Acme Widgets
+and Gadgets'. They use a FIFO inventory control system and everything is going along
+smoothly. They catch the interest of a larger company, we'll call it 'Universal Gadgets Inc.',
+which uses a LIFO inventory control system. In addition, they don't pay a salary to their sales
+staff, it's commission only. The larger company buys the smaller company suddenly 'Acme
+Widgets and Gadgets' has found itself in an IT nightmare. They not only need to reprogram
+their inventory control system to accommodate LIFO, but now they are having to modify the
+commission payout. Don't worry, the IT nightmare is shared by the financial department, who
+is anxiously waiting for the modifications to be made. Everyone knows that the IT department
+does their worst work when under pressure and financial is finding the end result sorely
+lacking because of it. After all, financial personnel are typically not programmers. To top it off,
+the IT had just finished the corporate management application, which now needs large parts
+of it to be modified to accommodate the merger.
+Oh yeah, did we mention that it's during this time that the merger is going to bring in huge
+changes in IT staff? Key personnel will be looking for other jobs because they are afraid of the
+changes that they see coming. This only compounds the problem further. To make things
+worse, such stress brings out the worst in people and office politics goes from difficult to
+downright nasty.
+This is only one example of how IT can get sticky during those times of change. If the
+government is involved, then it gets even worse.
 
-Each transaction is contained in a separate file. With each transaction the sales receipt is loaded into an
-internal sales receipt, where the library functions can manipulate the data and store them in there
-appropriate accounts and ledger the activity. There is also functions to manage inventory and do basic
-accounting. Future plans include functions for period end and year end.
-The all of the statements are between 'begin' and 'end' these commands define the scope of the
-transaction. Also, every line (except for an 'if' statement) is terminated with a semicolon (';'), which
-defines the end of the statement.
 
-************Setup and Integration************    
-The Fetal libraries are designed to work with any database. The way this works is the 'Transaction'
-class is defined as a abstract class. All of commands that require a method that's specific to your application, 
-will need to be Overridden. Any function can be overridden if necessary. Before posting any information to Fetal, _**'initTransaction()'**_ must be called. The _'initTransaction'_ method initializes all the internal fields and tells the program where to find the properties file.
+Enter 'Flexible Transaction Language'. Flexible Transaction Language (also known as Fetal)
+helps in several ways:
+* It encapsulates the account functions so no other parts of the application needs to be
+* modified.
+* It makes accounting software easy to modify.
+* It's easy to read, even for those without a programming background.
+* Because it's easy to read, the approval process is put back in the hands of the financial
+* department.
+* It can be hot swapped without having to restart the application.
+
+
+************Overview************
+Fetal allows the programmer to encapsulate the accounting transactions and allow them to
+change without effecting the core application. Currently, it is only written in Java but there are
+plans to expand it to other languages.
 
 ************Properties File************
 The properties file and location are passed in when the developer initializes a transaction. By convention, the properties file is fetal.properties but the name and URL can be anything. 
