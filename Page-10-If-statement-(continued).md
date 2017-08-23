@@ -13,9 +13,8 @@ You can also use parentheses to encapsulate the conditions:
 `(receipt.getHighestItem >= 100.0) )`   
 `<block.trans>`   
 
-In this case, the overlay is loaded if the person ordered 5 or more, and has 12 or more items,
-or they have an item that costs $100 or more.
-Blocks do not start with 'begin' and 'end' but they are contained between '{' and '}'.
+In this case, the overlay is loaded if the person ordered 5 or more, and has 12 or more items, or they have an item that costs $100 or more.   
+Blocks do not start with 'begin' and 'end' but they are contained between '{' and '}'.   
 `{`
 `decimal couponValue = receipt.getItemPrice(skuNum) * -1.0;`
 `decimal receipt.couponTax = receipt.getItemTax(skuNum) * -1.0;`
