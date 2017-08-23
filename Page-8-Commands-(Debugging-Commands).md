@@ -22,7 +22,7 @@ This script gets the item quantity for SKU number "00990095". If more than 5 wer
 The comparison operators are as follows:   
 * == Equals   
 * != Not Equal   
-* >  Greater than   
-* <  Less than   
+* &gt;  Greater than   
+* &lt;  Less than   
 * >= Greater than or equal to   
 * <= Less than or equal to   
