@@ -27,7 +27,7 @@ Alias a single accountNumber to an accountName.
 ### import(classPath)
 The 'import(classPath)' imports and object into the script. This allows the methods from the class to be called within the script. Once an object is imported in (it can also be publish from the calling method), the methods can be invoked by calling **object.method( any arguments go here).**   
 
-**Note:** You will need to declare a Double (not double) in your method's argument list if you will be invoking it with a 'decimal' within the script, and you will need to declare a Long (not long) in your method's argument list if you will be invoking it with a 'number' within the script.
+**Note:** If the script declares a 'decimal' (x.xx), then your method must use a Double, if the script declares a 'number', then your method must use a Long.   
 
 ### lookup(daoObject, string sql)
 The 'lookup' command executes the sql against the daoObject.
