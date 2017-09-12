@@ -13,6 +13,6 @@ _(Fetal)_
 
 [Page 6 Commands (transaction-commands)](https://github.com/tmarcoe/Fetal/wiki/Page-6-Commands-(transaction-commands))  
 
-[Page 7 Commands (Date Commands)](https://github.com/tmarcoe/Fetal/wiki/Page-7-Commands-(Date-Commands))
+[Page 7 Commands (Date Commands)](https://github.com/tmarcoe/Fetal/wiki/Page-7-Commands-(Date-Commands))   
 
-
+[Page-8 Commands (Debugging Commands)](https://github.com/tmarcoe/Fetal/wiki/Page-8-Commands-(Debugging-Commands))
