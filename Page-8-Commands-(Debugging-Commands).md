@@ -6,7 +6,7 @@ The 'getVariableType' command returns the variable, referenced by var, in the fo
 ### print(Object obj)   
 The 'print' command outputs the object referenced by obj to standard out.
 
-If Statement
+**If** _Statement_   
 The If statement allows the Fetal script to make decisions. It takes the form of: 
 If (condition) {
 	code block
