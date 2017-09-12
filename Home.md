@@ -1,8 +1,18 @@
 # Flexible Transaction Language   
-_(Fetal)_   
+_(Fetal)_ 
+  
 [Page 1 Abstract](https://github.com/tmarcoe/Fetal/wiki/Page-1---Abstract)   
+
 [Page 2 Overview](https://github.com/tmarcoe/Fetal/wiki/Page-2---Overview)   
+
 [Page 3 Starting a Transaction](https://github.com/tmarcoe/Fetal/wiki/Page-3-Starting-a-Transaction)   
+
 [Page 4 Starting a Transaction (continued)](https://github.com/tmarcoe/Fetal/wiki/Page-4-Starting-a-Transaction-(continued))  
-[Page 5 Starting a Transaction (continued](https://github.com/tmarcoe/Fetal/wiki/Page-5-Starting-a-Transaction-(continued))    
+
+[Page 5 Starting a Transaction (continued](https://github.com/tmarcoe/Fetal/wiki/Page-5-Starting-a-Transaction-(continued))  
+
+[Page 6 Commands (transaction-commands)](https://github.com/tmarcoe/Fetal/wiki/Page-6-Commands-(transaction-commands))  
+
+
+
 
