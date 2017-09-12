@@ -1,5 +1,5 @@
-# Flexible Transaction Language   
-_(Fetal)_ 
+# Welcome to Flexible Transaction Language   
+_Fetal_
   
 [Page 1 Abstract](https://github.com/tmarcoe/Fetal/wiki/Page-1---Abstract)   
 
