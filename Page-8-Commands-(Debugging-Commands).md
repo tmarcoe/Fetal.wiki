@@ -26,3 +26,10 @@ The comparison operators are as follows:
 * &lt;  Less than   
 * &gt;= Greater than or equal to   
 * &lt;= Less than or equal to   
+Conditions can be added together by using logical separators;
+* || Or
+* && And
+* ^^ Exclusive or
+The || means that if condition 'A' is true OR condition 'B', the statement evaluates to true.   
+The && means that condition 'A' AND condition 'B' must be true to evaluate to true.   
+The ^^ is a special case. It means that either condition 'A' OR 'B' can be true but not both, or the condition evaluates to false.   
