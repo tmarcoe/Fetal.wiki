@@ -7,10 +7,10 @@ The 'getVariableType' command returns the variable, referenced by var, in the fo
 The 'print' command outputs the object referenced by obj to standard out.
 
 **If** _Statement_   
-The If statement allows the Fetal script to make decisions. It takes the form of: 
-If (condition) {
-	code block
-} 
+The If statement allows the Fetal script to make decisions. It takes the form of:   
+If (_condition_) {   
+	_code block_   
+}    
 When the condition evaluates to true, the code block is executed.
 Example: 
 `string skuNum = "00990095";`   
