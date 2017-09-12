@@ -1,13 +1,3 @@
-There's one more feature...   
-We can add an 'else' clause. The 'else' clause will execute a block if the 'if' condition evaluates to false.   
-So now we have:   
-`if ((receipt.getItemQty(skuNum) >= minimum) && (receipt.getTotalItems >= 12) || (receipt.getHighestItem >= 100.0) )`   
-`<block.trans>`   
-`else`   
-`<block2.trans>`   
-
-If the statement evaluates to true, 'block.trans' is loaded and executed. If the statement evaluates to false, 'block2.trans' is loaded. As you can see, it can get quite complex.   
-
 ## Variable Definitions   
 Fetal allows 7 types of variables: Number, Decimal, String, Date, Boolean, Object and DAO.   
 
