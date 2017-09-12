@@ -22,4 +22,9 @@ After the library is installed in your repository, you will need add the depende
 `  		<groupId>org.antlr</groupId>`   
 `  		<artifactId>antlr4</artifactId>`   
 `  		<version>4.5.2-1</version>`   
-`  	</dependency>`   
+`  	</dependency>`  
+
+ The next step is to create a class that extends the FetalTransaction class. For example;   
+'public class TransactionService extends FetalTransaction'   
+
+You will need to override any functions that access your database. This way, you can add any database that you wish. The library was developed using Spring and Hibernate. With Spring, the service class was extended, which called database functions in the dao classes (Spring doesn't like to have the dao extended because of it's proxy class).
