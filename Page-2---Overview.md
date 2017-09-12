@@ -8,18 +8,18 @@ If your project is a maven project, you will need to install the fetal library i
 `mvn install:install-file -Dfile=<path to fetal library> -DgroupId=com.ftl archiveId=fetal  -Dversion=<fetal version> -Dpackaging=jar`   
 
 After the library is installed in your repository, you will need add the dependencies:   
-`  	 <dependency>`  
-`  		 <groupId>com.ftl</groupId>`  
-`  		 <artifactId>fetal</artifactId>`  
-`  		 <version>2.1.0</version>`  
-`  	 </dependency>`  
-`  	 <dependency>`  
-`  		 <groupId>org.mod4j.org.apache.commons</groupId>`  
-`  		 <artifactId>lang</artifactId>`  
-`  		 <version>2.1.0</version>`  
-`  	 </dependency>`  
-`  	 <dependency>`  
-`  		 <groupId>org.antlr</groupId>`  
-`  		 <artifactId>antlr4</artifactId>`  
-`  		 <version>4.5.2-1</version>`   
-`  	 </dependency>`  
+`  	<dependency>`   
+`   		<groupId>com.ftl</groupId>`   
+`  		<artifactId>fetal</artifactId> `  
+`  		<version>2.1.0</version>`   
+`  	</dependency>`   
+`  	<dependency>`   
+`  		<groupId>org.mod4j.org.apache.commons</groupId>`   
+`  		<artifactId>lang</artifactId>`   
+`  		<version>2.1.0</version>`   
+`  	</dependency>`   
+`  	<dependency>`   
+`  		<groupId>org.antlr</groupId>`   
+`  		<artifactId>antlr4</artifactId>`   
+`  		<version>4.5.2-1</version>`   
+`  	</dependency>`   
