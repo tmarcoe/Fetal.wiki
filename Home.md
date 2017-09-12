@@ -19,4 +19,7 @@ _(Fetal)_
 
 [Page 9 If Statement (continued)](https://github.com/tmarcoe/Fetal/wiki/Page-9-If-Statement-(continued))   
 
-[Page 10 If statement (continued)](https://github.com/tmarcoe/Fetal/wiki/Page-10-If-statement-(continued))
+[Page 10 If statement (continued)](https://github.com/tmarcoe/Fetal/wiki/Page-10-If-statement-(continued))   
+
+[Page 11 Variable types](https://github.com/tmarcoe/Fetal/wiki/Page-11-Variable-types)   
+
