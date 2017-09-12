@@ -1,4 +1,15 @@
-## Starting a Transaction   
+### Properties File   
+The properties file and location are passed in when the developer initializes a transaction. By convention, the properties file is fetal.properties but the name and URL can be anything. Here are the property names and meanings.   
+(fetal.properties) 
+
+transactionUrl – URL to transactions   
+couponUrl - URL to coupon transactions   
+mapPath - URL to map file   
+mapPathOut - Path to map file   
+quarantinePath - path to quarantine directory   
+transPath - Path to transactions   
+couponPatth – Path to coupon transactions## Starting a Transaction    
+ 
 Before we start a transaction we must first create a class, which extends the FetalTransaction class and override any database function. For the sake of clarification, we will call our class 'TransactionService' but you can call the class any name you wish, as long as it extends the FetalTransaction class
 
 The steps to start a transaction are as follows:   
