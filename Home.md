@@ -15,4 +15,7 @@ _(Fetal)_
 
 [Page 7 Commands (Date Commands)](https://github.com/tmarcoe/Fetal/wiki/Page-7-Commands-(Date-Commands))   
 
-[Page-8 Commands (Debugging Commands)](https://github.com/tmarcoe/Fetal/wiki/Page-8-Commands-(Debugging-Commands))
+[Page-8 Commands (Debugging Commands)](https://github.com/tmarcoe/Fetal/wiki/Page-8-Commands-(Debugging-Commands))   
+
+[Page 9 If Statement (continued)](https://github.com/tmarcoe/Fetal/wiki/Page-9-If-Statement-(continued))   
+
