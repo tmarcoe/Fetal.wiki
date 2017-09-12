@@ -12,6 +12,7 @@ couponPatth – Path to coupon transactions## Starting a Transaction
  
 Before we start a transaction we must first create a class, which extends the FetalTransaction class and override any database function. For the sake of clarification, we will call our class 'TransactionService' but you can call the class any name you wish, as long as it extends the FetalTransaction class
 
+## Starting a Transaction   
 The steps to start a transaction are as follows:   
 1. Instantiate the TransactionService class (the class that extends FetalTransaction.class).   
 2. Initialize the transaction and load properties file.   
