@@ -11,8 +11,8 @@ The If statement allows the Fetal script to make decisions. It takes the form of
 If (_condition_) {   
 	_code block_   
 }    
-When the condition evaluates to true, the code block is executed.
-Example: 
+When the condition evaluates to true, the code block is executed.   
+Example:    
 `string skuNum = "00990095";`   
 `number minimum = +5;`   
 `if (receipt.getItemQty(skuNum) >= minimum)`   
