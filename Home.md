@@ -23,3 +23,4 @@ _(Fetal)_
 
 [Page 11 Variable types](https://github.com/tmarcoe/Fetal/wiki/Page-11-Variable-types)   
 
+[Page 12 Sample Script](https://github.com/tmarcoe/Fetal/wiki/Page-12-Sample-Script)
