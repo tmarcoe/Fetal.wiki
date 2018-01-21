@@ -14,7 +14,7 @@ If (_condition_) {
 When the condition evaluates to true, the code block is executed.   
 Example:    
 `string skuNum = "00990095";`   
-`number minimum = +5;`   
+`number minimum = 5;`   
 `if (receipt.getItemQty(skuNum) >= minimum)`   
 `{`   
 	`...your code statements here.`   
