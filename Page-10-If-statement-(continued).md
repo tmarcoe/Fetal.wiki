@@ -1,6 +1,6 @@
 You can also use parentheses to encapsulate the conditions:   
 `string skuNum = "00990095";`   
-`number minimum = +5;`   
+`number minimum = 5;`   
 `if ((receipt.getItemQty(skuNum) >= minimum) && (receipt.getTotalItems >= 12) || (receipt.getHighestItem >= 100.0) )`   
 `{`   
 `	...your code statements here.`   
