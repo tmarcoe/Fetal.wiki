@@ -2,7 +2,7 @@
 Fetal allows 7 types of variables: Number, Decimal, String, Date, Boolean, Object and DAO.   
 
 ### Number 'number'   
-The number variable type is the simplest. It's a number with no decimal (example 5). However, if you are using a number literal, you must include the sign, either '+' or '-'.
+The number variable type is the simplest. It's a number with no decimal (example 5). 
 
 ### Decimal 'decimal'   
 A Decimal is s double precision decimal (example 5.00). The literal must include the decimal.   
