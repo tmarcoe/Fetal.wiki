@@ -11,7 +11,7 @@ After the library is installed in your repository, you will need add the depende
 `  	<dependency>`   
 `   		<groupId>com.ftl</groupId>`   
 `  		<artifactId>fetal</artifactId> `  
-`  		<version>2.1.0</version>`   
+`  		<version>3.3.0</version>`   
 `  	</dependency>`   
 `  	<dependency>`   
 `  		<groupId>org.mod4j.org.apache.commons</groupId>`   
