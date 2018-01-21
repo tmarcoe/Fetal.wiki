@@ -21,7 +21,7 @@ After the library is installed in your repository, you will need add the depende
 `  	<dependency>`   
 `  		<groupId>org.antlr</groupId>`   
 `  		<artifactId>antlr4</artifactId>`   
-`  		<version>4.5.2-1</version>`   
+`  		<version>4.7.1</version>`   
 `  	</dependency>`  
 
  The next step is to create a class that extends the FetalTransaction class. For example;   
